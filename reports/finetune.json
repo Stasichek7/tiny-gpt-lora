@@ -1,0 +1,50 @@
+{
+  "base": {
+    "trainable": 0,
+    "lr": null,
+    "shakespeare_val_loss": 4.168881216023349,
+    "books_val_loss": 3.494787856798663,
+    "best_step": 0,
+    "seconds": 39.42132714900026
+  },
+  "from scratch": {
+    "trainable": 2164416,
+    "lr": 0.001,
+    "shakespeare_val_loss": 3.7947422637525934,
+    "books_val_loss": 5.706207477589737,
+    "best_step": 400,
+    "seconds": 735.7303443410001
+  },
+  "full fine-tuning": {
+    "trainable": 2164416,
+    "lr": 0.0003,
+    "shakespeare_val_loss": 3.3288017133387124,
+    "books_val_loss": 4.277256731942907,
+    "best_step": 400,
+    "seconds": 634.5573477869998
+  },
+  "LoRA r=2": {
+    "trainable": 23040,
+    "lr": 0.003,
+    "shakespeare_val_loss": 3.534992007382194,
+    "books_val_loss": 3.9953233915402047,
+    "best_step": 400,
+    "seconds": 552.7669973689999
+  },
+  "LoRA r=8": {
+    "trainable": 92160,
+    "lr": 0.003,
+    "shakespeare_val_loss": 3.466780696134903,
+    "books_val_loss": 4.149707871037713,
+    "best_step": 350,
+    "seconds": 715.1200003590002
+  },
+  "LoRA r=16": {
+    "trainable": 184320,
+    "lr": 0.003,
+    "shakespeare_val_loss": 3.408735867115217,
+    "books_val_loss": 4.197739460036808,
+    "best_step": 400,
+    "seconds": 583.048618457
+  }
+}

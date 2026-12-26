@@ -2,9 +2,11 @@
 
 [![tests](https://github.com/Stasichek7/tiny-gpt-lora/actions/workflows/tests.yml/badge.svg)](https://github.com/Stasichek7/tiny-gpt-lora/actions/workflows/tests.yml)
 
-A small language model built from the ground up in plain PyTorch: tokenizer, transformer, KV cache and LoRA, with no `transformers` or `peft`. It learns English from 15 public-domain books, then switches to Shakespeare through an adapter that weighs 0.7 MB.
+How much of a language model do you have to retrain to change its voice? Here, 8.5% of it gets you 90% of the way.
 
-The same prompt before and after the adapter:
+I built a small GPT from an empty file, with no `transformers` and no `peft`: the tokenizer, the transformer, the KV cache and LoRA. It learned English from 15 public-domain books, the King James Bible among them, and it shows. Then a 0.7 MB adapter taught it to write plays.
+
+The same model and the same prompt, without the adapter and with it:
 
 ```text
 $ tinygpt --seed 2 generate "The king said"
@@ -22,9 +24,11 @@ GLOUCESTER:
 Our hands, I'll go.
 ```
 
-With 2.2 million parameters it picks up style and layout, not meaning.
+Without the adapter the king quotes scripture, verse numbers included. With it he gets line breaks, a stage and a rival. Neither makes sense: at 2.2 million parameters a model picks up style and layout, not meaning. That is also what makes it useful for study. It pretrains in about 40 minutes on 3 CPU cores, and every part is small enough to read.
 
 ## How much does LoRA give up?
+
+LoRA freezes the model and trains two thin matrices next to each large one. The promise is most of the benefit for a fraction of the parameters. I wanted to see the bill.
 
 Every method gets the same 400 steps on 1 MB of Shakespeare. Loss is measured on held-out text, lower is better.
 
@@ -44,7 +48,9 @@ Every method gets the same 400 steps on 1 MB of Shakespeare. Loss is measured on
 
 These are single runs with seed 42 and one learning rate per method, so treat gaps of a few hundredths as noise.
 
-## KV cache
+## Why chatbots do not slow down
+
+To write each new token, a transformer looks at everything before it. Done naively, it reads the whole text again for every token. A KV cache remembers what was already computed.
 
 Greedy decoding on one CPU thread:
 
